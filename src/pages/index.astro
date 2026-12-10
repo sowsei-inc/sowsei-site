@@ -5,7 +5,7 @@ const serviceDomain = import.meta.env.MICROCMS_SERVICE_DOMAIN;
 const apiKey = import.meta.env.MICROCMS_API_KEY;
 const defaultTitle = 'つくる。 なおす。 かんがえる。';
 let heroTitle = defaultTitle;
-let heroDescription = '手を動かして、小さな道具やゲームをつくります。壊れたものは、どこが悪いのか見て直します。わからないことは、試しながら考えます。';
+let heroDescription = '株式会社創正は、ものを作り、直し、考える会社です。';
 if (serviceDomain && apiKey) {
   const response = await fetch(`https://${serviceDomain}.microcms.io/api/v1/site`, { headers: { 'X-MICROCMS-API-KEY': apiKey } });
   if (!response.ok) throw new Error(`microCMS request failed: ${response.status} ${response.statusText}`);
@@ -25,6 +25,7 @@ if (serviceDomain && apiKey) {
   <section class="section company-info" aria-labelledby="company">
     <h2 id="company">会社情報</h2>
     <dl class="details">
+      <div><dt>法人名</dt><dd>株式会社創正</dd></div>
       <div><dt>代表</dt><dd>代表取締役 山下 正人</dd></div>
       <div><dt>所在地</dt><dd>神奈川県秦野市</dd></div>
       <div><dt>設立</dt><dd>2026年</dd></div>

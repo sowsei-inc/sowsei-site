@@ -1,0 +1,16 @@
+{
+  "name": "【仮】色のメモ",
+  "description": "【仮】気に入った色を記録し、あとで見返すアプリです。",
+  "devices": ["【仮】Androidスマートフォン"],
+  "status": "preparing",
+  "screenshots": [],
+  "stores": [],
+  "privacyPolicy": {
+    "sections": [
+      {
+        "title": "【仮】取得する情報と利用目的",
+        "paragraphs": ["アプリの実際の処理、外部送信、保存・削除方法などを確認して置き換えてください。"]
+      }
+    ]
+  }
+}

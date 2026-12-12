@@ -58,6 +58,7 @@ main { flex: 1; padding-block: clamp(2rem, 6vw, 4.5rem); }
 .intro-description { color: var(--quiet); }
 .section { margin-top: clamp(1.8rem, 6vw, 3.25rem); }
 .company-info { max-width: 36rem; }
+.works { max-width: 39rem; }
 .details { border-top: 1px solid var(--rule); }
 .details > div {
   display: grid;

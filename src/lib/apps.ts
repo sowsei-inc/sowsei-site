@@ -6,8 +6,10 @@ const https = z.string().url().startsWith('https://');
 const schema = z.object({
   name: text,
   description: text,
+  type: z.enum(['store', 'web']).default('store'),
   devices: z.array(text).min(1),
   status: z.enum(['preparing', 'published']),
+  site: https.optional(),
   screenshots: z.array(z.object({
     src: sitePath,
     alt: text,
@@ -22,10 +24,16 @@ const schema = z.object({
   }).default({ label: 'info@sowsei.jp', href: 'mailto:info@sowsei.jp' }),
   privacyPolicy: z.object({
     sections: z.array(z.object({ title: text, paragraphs: z.array(text).min(1) })).min(1),
-  }),
+  }).optional(),
+  privacyPolicyUrl: https.optional(),
 }).strict().refine(
-  ({ status, stores }) => status === 'published' ? stores.length > 0 : stores.length === 0,
-  { path: ['stores'], message: 'published ならストアリンクが必要です。preparing なら空にしてください。' },
+  ({ type, status, stores, site }) => type === 'web'
+    ? stores.length === 0 && (status === 'published' ? site !== undefined : site === undefined)
+    : site === undefined && (status === 'published' ? stores.length > 0 : stores.length === 0),
+  { path: ['status'], message: 'store は published ならストアリンクが必要、web は published ならサイトURLが必要です。preparing ならどちらも空にしてください。' },
+).refine(
+  ({ privacyPolicy, privacyPolicyUrl }) => !(privacyPolicy && privacyPolicyUrl),
+  { path: ['privacyPolicyUrl'], message: 'privacyPolicy と privacyPolicyUrl はどちらか一方にしてください。' },
 );
 
 export type AppEntry = z.infer<typeof schema> & { slug: string };

@@ -22,6 +22,20 @@ if (serviceDomain && apiKey) {
     <p class="intro-description">{heroDescription}</p>
   </section>
 
+  {apps.length > 0 && (
+    <section class="section works" aria-labelledby="works">
+      <h2 id="works">つくっているもの</h2>
+      <ul class="app-list">
+        {apps.map(app => (
+          <li>
+            <a href={`/apps/${app.slug}/`}>{app.name}</a>
+            <p>{app.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="section company-info" aria-labelledby="company">
     <h2 id="company">会社情報</h2>
     <dl class="details">

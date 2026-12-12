@@ -1,0 +1,95 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { apps, type AppEntry } from '../../lib/apps';
+
+export function getStaticPaths() {
+  if (apps.length === 0) return [];
+  return [
+    { params: { path: undefined }, props: { kind: 'index' as const } },
+    ...apps.flatMap(app => [
+      { params: { path: app.slug }, props: { kind: 'app' as const, app } },
+      ...(app.privacyPolicy ? [{ params: { path: `${app.slug}/privacy-policy` }, props: { kind: 'privacy' as const, app } }] : []),
+    ]),
+  ];
+}
+
+type Props = { kind: 'index' } | { kind: 'app' | 'privacy'; app: AppEntry };
+const page = Astro.props;
+const title = page.kind === 'index' ? 'アプリ' : page.kind === 'app' ? page.app.name : page.app.name + 'のプライバシーポリシー';
+---
+<SiteLayout title={title + '｜株式会社創正'} description={page.kind === 'app' ? page.app.description : undefined} hasApps>
+  {page.kind === 'index' ? (
+    <>
+      <h1>{title}</h1>
+      <ul class="app-list">
+        {apps.map(app => (
+          <li>
+            <a href={`/apps/${app.slug}/`}>{app.name}</a>
+            <p>{app.description}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  ) : page.kind === 'privacy' ? (
+    <article class="prose">
+      <h1>{title}</h1>
+      {page.app.privacyPolicy?.sections.map(section => (
+        <section>
+          <h2>{section.title}</h2>
+          {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        </section>
+      ))}
+      <p class="section"><a href={`/apps/${page.app.slug}/`}>{page.app.name}に戻る</a></p>
+    </article>
+  ) : (
+    <>
+      <h1>{title}</h1>
+      <p class="app-summary">{page.app.description}</p>
+
+      {page.app.screenshots.length > 0 && (
+        <section class="section" aria-labelledby="screens">
+          <h2 id="screens">画面</h2>
+          <div class="screens">
+            {page.app.screenshots.map(screen => (
+              <figure>
+                <img src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} loading="lazy" />
+                {screen.caption && <figcaption>{screen.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="section" aria-labelledby="app-info">
+        <h2 id="app-info">アプリ情報</h2>
+        <dl class="details">
+          <div><dt>対応端末</dt><dd>{page.app.devices.join('、')}</dd></div>
+          <div>
+            <dt>{page.app.type === 'web' ? 'サイト' : 'ストア'}</dt>
+            <dd>
+              {page.app.status === 'preparing' ? '準備中' : page.app.site ? (
+                <a href={page.app.site}>{page.app.site.replace(/^https:\/\//, '').replace(/\/$/, '')}</a>
+              ) : (
+                <ul class="store-links">
+                  {page.app.stores.map(store => <li><a href={store.url}>{store.name}</a></li>)}
+                </ul>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>サポート</dt>
+            <dd>
+              {page.app.support.href ? <a href={page.app.support.href}>{page.app.support.label}</a> : page.app.support.label}
+            </dd>
+          </div>
+          {(page.app.privacyPolicy || page.app.privacyPolicyUrl) && (
+            <div>
+              <dt>アプリの方針</dt>
+              <dd><a href={page.app.privacyPolicyUrl ?? `/apps/${page.app.slug}/privacy-policy/`}>このアプリのプライバシーポリシー</a></dd>
+            </div>
+          )}
+        </dl>
+      </section>
+    </>
+  )}
+</SiteLayout>

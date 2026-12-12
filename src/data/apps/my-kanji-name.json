@@ -1,0 +1,9 @@
+{
+  "name": "My Kanji Name",
+  "description": "英語の名前を、音の近い漢字に置き換えて書き表す（当て字にする）Webサイトです。英語圏の方向けで、無料で使えます。できた名前は、縦長の画像や短い動画にして保存できます。",
+  "type": "web",
+  "devices": ["Webブラウザ（表示は英語）"],
+  "status": "preparing",
+  "screenshots": [],
+  "stores": []
+}
